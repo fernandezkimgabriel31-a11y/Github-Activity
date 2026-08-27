@@ -185,65 +185,6 @@
             </div>
         </form>
     </div>
-
-    <script>
-        const form = document.getElementById('registrationForm');
-
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Clear all errors
-            document.querySelectorAll('.error').forEach(error => error.style.display = 'none');
-
-            // Get form values
-            const firstName = document.getElementById('firstName').value.trim();
-            const lastName = document.getElementById('lastName').value.trim();
-            const email = document.getElementById('email').value.trim();
-            const password = document.getElementById('password').value;
-            const confirmPassword = document.getElementById('confirmPassword').value;
-            const terms = document.getElementById('terms').checked;
-
-            let isValid = true;
-
-            // Validation
-            if (!firstName) {
-                document.getElementById('firstNameError').style.display = 'block';
-                isValid = false;
-            }
-
-            if (!lastName) {
-                document.getElementById('lastNameError').style.display = 'block';
-                isValid = false;
-            }
-
-            if (!email || !email.includes('@')) {
-                document.getElementById('emailError').style.display = 'block';
-                isValid = false;
-            }
-
-            if (password.length < 8) {
-                document.getElementById('passwordError').style.display = 'block';
-                isValid = false;
-            }
-
-            if (password !== confirmPassword) {
-                document.getElementById('confirmPasswordError').style.display = 'block';
-                isValid = false;
-            }
-
-            if (!terms) {
-                alert('You must agree to the terms and conditions');
-                isValid = false;
-            }
-
-            if (isValid) {
-                alert('Registration successful! Welcome, ' + firstName + ' ' + lastName);
-                form.reset();
-                // Here you would normally send data to a server
-                console.log('Form submitted successfully');
-            }
-        });
-    </script>
 </body>
 </html>
 
